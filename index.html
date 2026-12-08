@@ -52,8 +52,11 @@ button,input{font:inherit}button{cursor:pointer}button:disabled,input:disabled{o
 <div class="status">MSGX SONORA · LIVE PLAYER</div><div class="hint">Sign in with Discord, then use the player while MSGX Music is online in a voice channel.</div>
 </main>
 <script>
-const API="https://msgx-sonora-api.0648235014zaza.workers.dev";
+const ACTIVITY_MODE = location.hostname.endsWith(".discordsays.com");
+const API = ACTIVITY_MODE ? "/api" : "https://msgx-sonora-api.0648235014zaza.workers.dev";
+const DISCORD_CLIENT_ID = "1579684024677441738";
 const SESSION_KEY="msgx_sonora_session";
+let discordSdk = null;
 const $=id=>document.getElementById(id);
 let token=null,playerOnline=false,lastState=null,loopMode="off",lastResultCheck=0,pollTimer=null,volumeValue=70;
 const authHeaders=()=>({"Authorization":"Bearer "+token,"Content-Type":"application/json","Accept":"application/json"});
@@ -103,5 +106,46 @@ $("stopBtn").addEventListener("click",()=>sendAction("stop"));
 $("leaveBtn").addEventListener("click",()=>sendAction("leave"));
 $("loopBtn").addEventListener("click",()=>{const modes=["off","track","queue"];const next=modes[(modes.indexOf(loopMode)+1)%modes.length];sendAction("loop",{mode:next});});
 $("volume").addEventListener("change",e=>{volumeValue=Number(e.target.value);$("volumeValue").textContent=volumeValue+"%";sendAction("volume",{value:volumeValue});});
-initVisualizer();takeSession();checkSession();
+async function startActivityAuth(){
+  $("loginBtn").hidden=true;
+  $("authTitle").textContent="Connecting to Discord Activity…";
+  $("authSub").textContent="Securely authorizing this session";
+  message("Connecting to Discord…");
+  try{
+    const {DiscordSDK}=await import("/sdk/@discord/embedded-app-sdk@2.5.0?bundle");
+    discordSdk=new DiscordSDK(DISCORD_CLIENT_ID);
+    await discordSdk.ready();
+    const {code}=await discordSdk.commands.authorize({
+      client_id:DISCORD_CLIENT_ID,
+      response_type:"code",
+      state:"",
+      prompt:"none",
+      scope:["identify"]
+    });
+    const response=await fetch("/api/token",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({code}),
+      cache:"no-store"
+    });
+    const data=await response.json();
+    if(!response.ok||!data.access_token||!data.session)throw new Error(data.error||"Discord authorization failed");
+    const authenticated=await discordSdk.commands.authenticate({access_token:data.access_token});
+    if(!authenticated)throw new Error("Discord Activity authentication failed");
+    token=data.session;
+    sessionStorage.setItem(SESSION_KEY,token);
+    showUser(data.user);
+    setControls(true);
+    message("Discord Activity connected · Checking MSGX Music…","ok");
+    startPolling();
+  }catch(error){
+    $("authTitle").textContent="Activity connection failed";
+    $("authSub").textContent="Close and reopen MSGX SONORA in Discord";
+    message(error.message||"Could not connect to Discord Activity","error");
+    console.error("MSGX SONORA Activity auth:",error);
+  }
+}
+initVisualizer();
+if(ACTIVITY_MODE)startActivityAuth();
+else{takeSession();checkSession();}
 </script></body></html>
