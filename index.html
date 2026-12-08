@@ -81,7 +81,7 @@ $("artist").textContent=current?.artist||current?.author||current?.info?.author|
 $("playStatus").textContent=lastState.paused?"PAUSED":playing?"NOW PLAYING":"PLAYER READY";
 $("playBtn").textContent=lastState.paused||!lastState.playing?"▶":"Ⅱ";
 const videoId=current?.identifier||current?.info?.identifier||null;
-const artwork=videoId?"https://img.youtube.com/vi/"+encodeURIComponent(videoId)+"/hqdefault.jpg":(current?.artwork||current?.artworkUrl||current?.thumbnail||current?.info?.artworkUrl||null);
+const artwork=videoId?"https://msgx-sonora-api.0648235014zaza.workers.dev/artwork?id="+encodeURIComponent(videoId):(current?.artwork||current?.artworkUrl||current?.thumbnail||current?.info?.artworkUrl||null);
 const cover=$("cover");
 cover.innerHTML="";
 if(artwork){
