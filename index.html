@@ -37,12 +37,12 @@ button,input{font:inherit}button{cursor:pointer}button:disabled,input:disabled{o
 <div class="panel-head"><h3>NOW PLAYING</h3><span class="muted" id="connection">OFFLINE</span></div>
 <div class="now"><div class="cover" id="cover"><span class="moon">☾</span></div><div class="track"><div class="eyebrow" id="playStatus">MSGX SONORA PLAYER</div><h2 id="title">Nothing playing</h2><p id="artist">Add a song to get started</p></div></div>
 <div class="progress"><div class="bar" id="bar"></div></div><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
-<div class="controls"><button id="previousBtn" title="Previous">|◀</button><button id="rewindBtn" title="Rewind 10 seconds">↶</button><button class="play" id="playBtn" title="Play / Pause">▶</button><button id="forwardBtn" title="Forward 10 seconds">↷</button><button id="skipBtn" title="Skip">▶|</button></div>
-<div class="volume">VOLUME <input id="volume" type="range" min="0" max="100" value="70"><span id="volumeValue">70%</span></div>
+<div class="controls"><button id="shuffleBtn" title="Shuffle" aria-label="Shuffle">⤨</button><button id="previousBtn" title="Previous" aria-label="Previous">|◀</button><button class="play" id="playBtn" title="Play / Pause" aria-label="Play or pause">▶</button><button id="skipBtn" title="Next" aria-label="Next">▶|</button><button id="loopBtn" title="Repeat" aria-label="Repeat">↻</button></div>
+<div class="volume"><span>VOLUME</span><input id="volume" type="range" min="0" max="100" value="80"><span id="volumeValue">80%</span></div>
 <div class="visualizer" id="visualizer" aria-label="Audio visualizer" role="img"></div>
 
 <div class="search"><input id="query" maxlength="300" placeholder="ค้นหาชื่อเพลง หรือวางลิงก์เพลง"><button class="primary" id="playSearch">เล่นเพลง</button><button class="secondary" id="addSearch">เพิ่มคิว</button></div>
-<div class="tools"><button id="shuffleBtn">SHUFFLE</button><button id="loopBtn">LOOP: OFF</button><button id="stopBtn">STOP</button><button id="leaveBtn">LEAVE VOICE</button></div>
+<div class="tools"><button id="stopBtn">STOP</button><button id="leaveBtn">LEAVE VOICE</button></div>
 </section>
 <section class="panel">
 <div class="panel-head"><h3>UP NEXT</h3><span class="muted" id="queueCount">0 TRACKS</span></div>
@@ -64,7 +64,7 @@ const authHeaders=()=>({"Authorization":"Bearer "+token,"Content-Type":"applicat
 function message(text,type=""){ $("message").textContent=text;$("message").className="message "+type; }
 function showUser(user){$("avatar").src=user.avatarUrl;$("avatar").style.display="block";$("authTitle").textContent=user.displayName||user.username;$("authSub").textContent="Discord account connected";$("loginBtn").hidden=true;$("logoutBtn").hidden=false;}
 function showLoggedOut(){ $("avatar").style.display="none";$("authTitle").textContent="Not logged in";$("authSub").textContent="Connect your Discord account";$("loginBtn").hidden=false;$("logoutBtn").hidden=true;setControls(false); }
-function setControls(enabled){["playSearch","addSearch","previousBtn","rewindBtn","playBtn","forwardBtn","skipBtn","volume","shuffleBtn","loopBtn","stopBtn","leaveBtn","query"].forEach(id=>$(id).disabled=!enabled);}
+function setControls(enabled){["playSearch","addSearch","previousBtn","playBtn","skipBtn","volume","shuffleBtn","loopBtn","stopBtn","leaveBtn","query"].forEach(id=>$(id).disabled=!enabled);}
 function takeSession(){const hash=new URLSearchParams(location.hash.slice(1));const value=hash.get("sonora_session");if(value){sessionStorage.setItem(SESSION_KEY,value);history.replaceState({},document.title,location.pathname+location.search);return true;}return false;}
 async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...authHeaders(),...(options.headers||{})},cache:"no-store"});let data={};try{data=await r.json()}catch{}if(!r.ok)throw new Error(data.error||"API error "+r.status);return data;}
 async function checkSession(){token=sessionStorage.getItem(SESSION_KEY);if(!token){showLoggedOut();message("Connect your Discord account to continue.");return;}try{const r=await fetch(API+"/auth/me",{headers:{"Authorization":"Bearer "+token,"Accept":"application/json"},cache:"no-store"});const data=await r.json();if(r.ok&&data.authenticated&&data.user){showUser(data.user);setControls(true);message("Discord connected. Checking MSGX Music…");startPolling();}else{sessionStorage.removeItem(SESSION_KEY);token=null;showLoggedOut();message("Your login session expired. Please sign in again.","error");}}catch(e){message("Could not verify Discord session. Refresh and try again.","error");}}
@@ -99,8 +99,6 @@ $("addSearch").addEventListener("click",()=>{const query=$("query").value.trim()
 $("query").addEventListener("keydown",e=>{if(e.key==="Enter")$("playSearch").click();});
 $("playBtn").addEventListener("click",()=>sendAction("toggle"));
 $("previousBtn").addEventListener("click",()=>sendAction("previous"));
-$("rewindBtn").addEventListener("click",()=>sendAction("rewind",{seconds:10}));
-$("forwardBtn").addEventListener("click",()=>sendAction("forward",{seconds:10}));
 $("skipBtn").addEventListener("click",()=>sendAction("skip"));
 $("shuffleBtn").addEventListener("click",()=>sendAction("shuffle"));
 $("stopBtn").addEventListener("click",()=>sendAction("stop"));
