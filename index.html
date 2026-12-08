@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0d">
+<title>MSGX SONORA</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--panel:#14161c;--line:#292c34;--gold:#c9a86a;--muted:#92939a;--white:#f4f1e9;--red:#d97777;--green:#8bc6a1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#29231a 0%,transparent 48%),var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:disabled,input:disabled{opacity:.4;cursor:not-allowed}.wrap{max-width:1120px;margin:auto;padding:26px 18px 48px}
+.brand{text-align:center;margin:8px 0 25px}.brand small{letter-spacing:.32em;color:var(--gold);font-size:10px}.brand h1{font-size:29px;letter-spacing:.22em;margin:10px 0 7px;font-weight:500}.brand p{font-size:10px;color:var(--muted);letter-spacing:.2em;margin:0}
+.auth{max-width:650px;margin:0 auto 16px;padding:13px 16px;border:1px solid var(--line);border-radius:16px;background:#111318;display:flex;align-items:center;gap:12px}.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#292a2e;display:none}.auth-info{flex:1;min-width:0}.auth-info b{font-size:13px;font-weight:550}.auth-info small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.auth button,.primary{border:1px solid #8d7448;background:linear-gradient(135deg,#d6bd8a,#b99558);color:#111;border-radius:10px;padding:10px 13px;font-weight:650;font-size:12px}.auth button.secondary,.secondary{background:#25262c;border:1px solid #444;color:var(--white);border-radius:10px;padding:10px 13px;font-size:12px}
+.message{max-width:650px;margin:0 auto 16px;text-align:center;color:var(--muted);font-size:12px;min-height:16px}.message.error{color:var(--red)}.message.ok{color:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:20px}.panel{background:linear-gradient(145deg,#15171d,#0e1014);border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 18px 60px #0005;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panel-head h3{font-weight:500;letter-spacing:.12em;font-size:13px;margin:0}.muted{color:var(--muted)}
+.now{display:flex;gap:22px;align-items:center}.cover{width:min(38%,230px);aspect-ratio:1;border-radius:14px;background:radial-gradient(circle at 50% 45%,#d6bd8a 0 2%,#8d7448 3% 4%,transparent 5%),radial-gradient(circle at 50% 50%,#24211d,#090a0d 68%);border:1px solid #665338;display:grid;place-items:center;flex-shrink:0;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.moon{font-size:76px;color:#d3b77e;text-shadow:0 0 35px #b99a5c66}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--gold)}.track{min-width:0}.track h2{font-size:23px;margin:12px 0 7px;font-weight:550;overflow-wrap:anywhere}.track p{color:var(--muted);font-size:13px;margin:0;overflow-wrap:anywhere}
+.progress{margin:26px 0 8px;height:5px;background:#34343a;border-radius:8px;overflow:hidden}.bar{height:100%;width:0;background:var(--gold);transition:width .5s linear}.times{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.controls{display:flex;justify-content:center;align-items:center;gap:16px;margin:22px 0 15px}.controls button{border:1px solid #393b43;background:#22242b;color:var(--white);font-size:18px;min-width:42px;min-height:42px;border-radius:12px;padding:7px;display:inline-flex;align-items:center;justify-content:center}.controls button:active,.tools button:active{transform:scale(.96)}.controls .play{width:58px;height:58px;border:0;border-radius:50%;background:var(--gold);color:#111;font-size:22px;box-shadow:0 5px 22px #c9a86a44}.volume{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted);font-size:11px}.volume input{accent-color:var(--gold);width:130px}
+.search{display:flex;gap:8px;margin-top:24px}.search input{flex:1;min-width:0;background:#090b0f;border:1px solid #343640;border-radius:10px;padding:12px;color:var(--white);outline:none}.search input:focus{border-color:var(--gold)}.search button{white-space:nowrap}
+.queue-list{max-height:430px;overflow:auto}.item{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #26272d;min-width:0}.thumb{width:42px;height:42px;flex:0 0 42px;border-radius:8px;background:linear-gradient(135deg,#51442e,#15171c);display:grid;place-items:center;color:#d2b77e;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.meta{flex:1;min-width:0}.meta b{display:block;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta small{display:block;color:var(--muted);font-size:10px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.num{color:#777;font-size:10px}.empty{padding:35px 8px;text-align:center;color:#777;font-size:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tools button{border:1px solid #353741;background:#202229;color:#ddd;border-radius:9px;padding:8px 10px;font-size:11px}.tools button.active{border-color:var(--gold);color:var(--gold)}
+.status{text-align:center;color:#777;font-size:9px;letter-spacing:.22em;margin-top:25px}.hint{text-align:center;color:#777;font-size:10px;margin-top:9px}
+@media(max-width:720px){.wrap{padding:24px 14px}.layout{grid-template-columns:1fr}.panel{padding:18px}.now{gap:15px}.track h2{font-size:18px}.moon{font-size:58px}.cover{width:40%}.brand{margin-bottom:22px}.auth{padding:11px}.auth button{padding:9px 10px}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search button{flex:1}.controls{gap:10px}}
+
+/* Champagne-gold audio visualizer */
+.visualizer{height:54px;display:flex;align-items:center;justify-content:center;gap:3px;margin:18px 0 8px;padding:5px 2px;overflow:hidden;opacity:.92}
+.visualizer span{display:block;flex:1;min-width:2px;max-width:7px;height:100%;border-radius:5px;background:linear-gradient(180deg,#f5dfae 0%,#c9a86a 48%,#80613a 100%);transform:scaleY(.08);transform-origin:center;box-shadow:0 0 7px #c9a86a30;animation:sonora-wave var(--duration,850ms) ease-in-out infinite alternate;animation-delay:var(--delay,0ms);animation-play-state:paused}
+.visualizer.is-playing span{animation-play-state:running}
+@keyframes sonora-wave{0%{transform:scaleY(.08);opacity:.5}45%{transform:scaleY(var(--peak,.7));opacity:1}100%{transform:scaleY(var(--low,.18));opacity:.72}}
+@media(prefers-reduced-motion:reduce){.visualizer span{animation:none;transform:scaleY(.22)}.visualizer.is-playing span{transform:scaleY(.5)}}
+</style></head>
+<body><main class="wrap">
+<header class="brand"><small>MSGX PRESENTS</small><h1>SONORA</h1><p>A MUSIC EXPERIENCE BY MSGX</p></header>
+<section class="auth" aria-live="polite"><img class="avatar" id="avatar" alt="Discord avatar"><div class="auth-info"><b id="authTitle">Not logged in</b><small id="authSub">Connect your Discord account</small></div><button id="loginBtn">Login with Discord</button><button id="logoutBtn" class="secondary" hidden>Logout</button></section>
+<div class="message" id="message">Checking Discord session…</div>
+<div class="layout">
+<section class="panel">
+<div class="panel-head"><h3>NOW PLAYING</h3><span class="muted" id="connection">OFFLINE</span></div>
+<div class="now"><div class="cover" id="cover"><span class="moon">☾</span></div><div class="track"><div class="eyebrow" id="playStatus">MSGX SONORA PLAYER</div><h2 id="title">Nothing playing</h2><p id="artist">Add a song to get started</p></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+<div class="controls"><button id="previousBtn" title="Previous">|◀</button><button id="rewindBtn" title="Rewind 10 seconds">↶</button><button class="play" id="playBtn" title="Play / Pause">▶</button><button id="forwardBtn" title="Forward 10 seconds">↷</button><button id="skipBtn" title="Skip">▶|</button></div>
+<div class="volume">VOLUME <input id="volume" type="range" min="0" max="100" value="70"><span id="volumeValue">70%</span></div>
+<div class="visualizer" id="visualizer" aria-label="Audio visualizer" role="img"></div>
+
+<div class="search"><input id="query" maxlength="300" placeholder="ค้นหาชื่อเพลง หรือวางลิงก์เพลง"><button class="primary" id="playSearch">เล่นเพลง</button><button class="secondary" id="addSearch">เพิ่มคิว</button></div>
+<div class="tools"><button id="shuffleBtn">SHUFFLE</button><button id="loopBtn">LOOP: OFF</button><button id="stopBtn">STOP</button><button id="leaveBtn">LEAVE VOICE</button></div>
+</section>
+<section class="panel">
+<div class="panel-head"><h3>UP NEXT</h3><span class="muted" id="queueCount">0 TRACKS</span></div>
+<div class="queue-list" id="queue"><div class="empty">ยังไม่มีเพลงในคิว</div></div>
+</section>
+</div>
+<div class="status">MSGX SONORA · LIVE PLAYER</div><div class="hint">Sign in with Discord, then use the player while MSGX Music is online in a voice channel.</div>
+</main>
+<script>
+const API="https://msgx-sonora-api.0648235014zaza.workers.dev";
+const SESSION_KEY="msgx_sonora_session";
+const $=id=>document.getElementById(id);
+let token=null,playerOnline=false,lastState=null,loopMode="off",lastResultCheck=0,pollTimer=null,volumeValue=70;
+const authHeaders=()=>({"Authorization":"Bearer "+token,"Content-Type":"application/json","Accept":"application/json"});
+function message(text,type=""){ $("message").textContent=text;$("message").className="message "+type; }
+function showUser(user){$("avatar").src=user.avatarUrl;$("avatar").style.display="block";$("authTitle").textContent=user.displayName||user.username;$("authSub").textContent="Discord account connected";$("loginBtn").hidden=true;$("logoutBtn").hidden=false;}
+function showLoggedOut(){ $("avatar").style.display="none";$("authTitle").textContent="Not logged in";$("authSub").textContent="Connect your Discord account";$("loginBtn").hidden=false;$("logoutBtn").hidden=true;setControls(false); }
+function setControls(enabled){["playSearch","addSearch","previousBtn","rewindBtn","playBtn","forwardBtn","skipBtn","volume","shuffleBtn","loopBtn","stopBtn","leaveBtn","query"].forEach(id=>$(id).disabled=!enabled);}
+function takeSession(){const hash=new URLSearchParams(location.hash.slice(1));const value=hash.get("sonora_session");if(value){sessionStorage.setItem(SESSION_KEY,value);history.replaceState({},document.title,location.pathname+location.search);return true;}return false;}
+async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...authHeaders(),...(options.headers||{})},cache:"no-store"});let data={};try{data=await r.json()}catch{}if(!r.ok)throw new Error(data.error||"API error "+r.status);return data;}
+async function checkSession(){token=sessionStorage.getItem(SESSION_KEY);if(!token){showLoggedOut();message("Connect your Discord account to continue.");return;}try{const r=await fetch(API+"/auth/me",{headers:{"Authorization":"Bearer "+token,"Accept":"application/json"},cache:"no-store"});const data=await r.json();if(r.ok&&data.authenticated&&data.user){showUser(data.user);setControls(true);message("Discord connected. Checking MSGX Music…");startPolling();}else{sessionStorage.removeItem(SESSION_KEY);token=null;showLoggedOut();message("Your login session expired. Please sign in again.","error");}}catch(e){message("Could not verify Discord session. Refresh and try again.","error");}}
+async function sendAction(action,payload={}){if(!token){message("Please login with Discord first.","error");return;}try{const result=await api("/player/action",{method:"POST",body:JSON.stringify({action,...payload})});message(result.queued?"Command sent to MSGX Music.":"Command accepted.","ok");}catch(e){message(e.message,"error");}}
+
+function initVisualizer(){const el=$("visualizer");if(!el||el.childElementCount)return;const count=56;for(let i=0;i<count;i++){const bar=document.createElement("span");const wave=(Math.sin(i*.43)+1)/2;bar.style.setProperty("--duration",(560+((i*73)%680))+"ms");bar.style.setProperty("--delay",(-((i*47)%900))+"ms");bar.style.setProperty("--peak",(0.28+wave*.68).toFixed(2));bar.style.setProperty("--low",(0.08+wave*.25).toFixed(2));el.appendChild(bar);}}
+function setVisualizer(active){$("visualizer")?.classList.toggle("is-playing",!!active);}
+
+function fmt(ms){const n=Math.max(0,Math.floor((Number(ms)||0)/1000));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0");}
+function renderState(response){playerOnline=!!response.online;lastState=response.state||null;$("connection").textContent=playerOnline?"BOT ONLINE":"BOT OFFLINE";$("connection").style.color=playerOnline?"var(--green)":"var(--red)";if(!lastState){setVisualizer(false);$("title").textContent="Nothing playing";$("artist").textContent=playerOnline?"Add a song to get started":"MSGX Music is offline";$("playStatus").textContent="MSGX SONORA PLAYER";$("cover").innerHTML='<span class="moon">☾</span>';$("bar").style.width="0%";$("elapsed").textContent="0:00";$("duration").textContent="0:00";$("playBtn").textContent="▶";renderQueue([]);return;}
+const current=lastState.current||null;const playing=!!lastState.playing&&!lastState.paused;setVisualizer(playerOnline&&playing);
+$("title").textContent=current?.title||current?.info?.title||"Nothing playing";
+$("artist").textContent=current?.artist||current?.author||current?.info?.author||"MSGX Music";
+$("playStatus").textContent=lastState.paused?"PAUSED":playing?"NOW PLAYING":"PLAYER READY";
+$("playBtn").textContent=lastState.paused||!lastState.playing?"▶":"Ⅱ";
+const artwork=current?.artwork||current?.artworkUrl||current?.thumbnail||current?.info?.artworkUrl||current?.info?.identifier&&"https://img.youtube.com/vi/"+current.info.identifier+"/hqdefault.jpg";
+$("cover").innerHTML=artwork?'<img alt="Album cover" src="'+String(artwork).replace(/"/g,"&quot;")+'">':'<span class="moon">☾</span>';
+const duration=Number(current?.duration||current?.info?.duration||0),position=Number(lastState.position||0);
+$("elapsed").textContent=fmt(position);$("duration").textContent=fmt(duration);$("bar").style.width=duration?Math.min(100,position/duration*100)+"%":"0%";
+if(typeof lastState.volume==="number"){$("volume").value=lastState.volume;$("volumeValue").textContent=lastState.volume+"%";}
+loopMode=lastState.repeatMode||loopMode;$("loopBtn").textContent="LOOP: "+String(loopMode).toUpperCase();$("loopBtn").classList.toggle("active",loopMode!=="off");
+renderQueue(Array.isArray(lastState.queue)?lastState.queue:[]);
+}
+function renderQueue(items){$("queueCount").textContent=items.length+" TRACKS";if(!items.length){$("queue").innerHTML='<div class="empty">ยังไม่มีเพลงในคิว</div>';return;}$("queue").innerHTML=items.slice(0,50).map((item,i)=>{const title=item.title||item.info?.title||"Unknown track",author=item.artist||item.author||item.info?.author||"Unknown artist";const image=item.artwork||item.artworkUrl||item.thumbnail||"";return '<div class="item"><div class="thumb">'+(image?'<img src="'+String(image).replace(/"/g,"&quot;")+'" alt="">':'♫')+'</div><div class="meta"><b>'+escapeHtml(title)+'</b><small>'+escapeHtml(author)+'</small></div><span class="num">'+String(i+1).padStart(2,"0")+'</span></div>';}).join("");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function poll(){if(!token)return;try{const state=await api("/player/state");renderState(state);if(state.online)message("MSGX Music connected · Player ready","ok");else message("Waiting for MSGX Music bot to connect to the relay…");const results=await api("/player/results?after="+lastResultCheck);for(const item of results.results||[]){lastResultCheck=Math.max(lastResultCheck,Number(item.createdAt||0));if(item.success===false)message(item.message||"Command failed","error");else if(item.message)message(item.message,"ok");}}catch(e){if(e.message.includes("log in")){sessionStorage.removeItem(SESSION_KEY);token=null;showLoggedOut();}message(e.message,"error");}}
+function startPolling(){if(pollTimer)clearInterval(pollTimer);poll();pollTimer=setInterval(poll,2000);}
+$("loginBtn").addEventListener("click",()=>location.href=API+"/auth/login");
+$("logoutBtn").addEventListener("click",async()=>{try{if(token)await fetch(API+"/auth/logout",{method:"POST",headers:{"Authorization":"Bearer "+token}});}catch{}sessionStorage.removeItem(SESSION_KEY);token=null;if(pollTimer)clearInterval(pollTimer);showLoggedOut();message("Logged out of Discord.");});
+$("playSearch").addEventListener("click",()=>{const query=$("query").value.trim();if(!query){message("กรุณาพิมพ์ชื่อเพลงหรือลิงก์ก่อน","error");return;}sendAction("play",{query});$("query").value="";});
+$("addSearch").addEventListener("click",()=>{const query=$("query").value.trim();if(!query){message("กรุณาพิมพ์ชื่อเพลงหรือลิงก์ก่อน","error");return;}sendAction("add",{query});$("query").value="";});
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")$("playSearch").click();});
+$("playBtn").addEventListener("click",()=>sendAction("toggle"));
+$("previousBtn").addEventListener("click",()=>sendAction("previous"));
+$("rewindBtn").addEventListener("click",()=>sendAction("rewind",{seconds:10}));
+$("forwardBtn").addEventListener("click",()=>sendAction("forward",{seconds:10}));
+$("skipBtn").addEventListener("click",()=>sendAction("skip"));
+$("shuffleBtn").addEventListener("click",()=>sendAction("shuffle"));
+$("stopBtn").addEventListener("click",()=>sendAction("stop"));
+$("leaveBtn").addEventListener("click",()=>sendAction("leave"));
+$("loopBtn").addEventListener("click",()=>{const modes=["off","track","queue"];const next=modes[(modes.indexOf(loopMode)+1)%modes.length];sendAction("loop",{mode:next});});
+$("volume").addEventListener("change",e=>{volumeValue=Number(e.target.value);$("volumeValue").textContent=volumeValue+"%";sendAction("volume",{value:volumeValue});});
+initVisualizer();takeSession();checkSession();
+</script></body></html>
