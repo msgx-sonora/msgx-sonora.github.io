@@ -47,8 +47,7 @@ async function getDiscordSession(){
 async function loadDiscordAccount(){
  try{
   const session=await getDiscordSession();if(!session)return;
-  const u=session.user;
-  const u=data.user,avatar=u.avatar_url||'https://cdn.discordapp.com/embed/avatars/0.png',name=u.global_name||u.username||'Discord User';
+  const u=session.user,avatar=u.avatar_url||'https://cdn.discordapp.com/embed/avatars/0.png',name=u.global_name||u.username||'Discord User';
   document.getElementById('navAvatar').src=avatar;document.getElementById('menuAvatar').src=avatar;
   document.getElementById('navUsername').textContent=name;document.getElementById('menuUsername').textContent=name;
   loginBtn.style.display='none';accountTrigger.style.display='inline-flex';
