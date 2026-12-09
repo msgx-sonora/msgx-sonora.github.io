@@ -16,15 +16,15 @@ header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blu
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home"><span class="mark"><span>M</span></span><span>MSGX</span></a><nav id="nav"><a class="mobile-login" href="https://msgx-community.0648235014zaza.workers.dev/login">◉ LOGIN WITH DISCORD</a><a href="#home">HOME</a><a href="#about">ABOUT MSGX</a><a href="#community">COMMUNITY</a><a href="./board/">BOARD</a><a href="./services/">SERVICES</a><a href="./contact/">CONTACT</a><a href="./achievements.html">ACHIEVEMENTS</a><a href="#sonora">SONORA</a></nav><div class="nav-right"><div class="auth-area"><a class="login-btn" id="loginBtn" href="https://msgx-community.0648235014zaza.workers.dev/login">◉ LOGIN WITH DISCORD</a><button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false"><img id="navAvatar" alt="Discord profile"><span id="navUsername">Discord User</span>⌄</button><div class="account-menu" id="accountMenu"><div class="account-summary"><img id="menuAvatar" alt=""><div><strong id="menuUsername"></strong><small>Discord Account</small></div></div><a href="./account/">VIEW PROFILE</a><button id="logoutBtn" type="button">LOG OUT ↗</button></div></div><button class="menu" id="menu" aria-expanded="false">MENU</button></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home"><span class="mark"><span>M</span></span><span>MSGX</span></a><nav id="nav"><a class="mobile-login" href="https://msgx-community.0648235014zaza.workers.dev/login">◉ LOGIN WITH DISCORD</a><a href="#home">HOME</a><a href="#about">ABOUT MSGX</a><a href="./members/">COMMUNITY</a><a href="./board/">BOARD</a><a href="./services/">SERVICES</a><a href="./contact/">CONTACT</a><a href="./achievements.html">ACHIEVEMENTS</a><a href="#sonora">SONORA</a></nav><div class="nav-right"><div class="auth-area"><a class="login-btn" id="loginBtn" href="https://msgx-community.0648235014zaza.workers.dev/login">◉ LOGIN WITH DISCORD</a><button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false"><img id="navAvatar" alt="Discord profile"><span id="navUsername">Discord User</span>⌄</button><div class="account-menu" id="accountMenu"><div class="account-summary"><img id="menuAvatar" alt=""><div><strong id="menuUsername"></strong><small>Discord Account</small></div></div><a href="./account/">VIEW PROFILE</a><button id="logoutBtn" type="button">LOG OUT ↗</button></div></div><button class="menu" id="menu" aria-expanded="false">MENU</button></div></div></header>
 <main id="home">
-<div class="wrap hero"><div><div class="emblem"><span>M</span></div><div class="eyebrow">Official Guild Website</div><h1>MSGX</h1><p>COMMUNITY · UNITY · DEDICATION</p><div class="hero-actions"><a class="btn" href="#community">JOIN OUR COMMUNITY</a><a class="btn outline" href="#about">DISCOVER MSGX</a></div></div></div>
+<div class="wrap hero"><div><div class="emblem"><span>M</span></div><div class="eyebrow">Official Guild Website</div><h1>MSGX</h1><p>COMMUNITY · UNITY · DEDICATION</p><div class="hero-actions"><a class="btn" href="./members/">JOIN OUR COMMUNITY</a><a class="btn outline" href="#about">DISCOVER MSGX</a></div></div></div>
 <section class="content" id="about"><div class="wrap"><div class="section-head"><div class="eyebrow">Who We Are</div><h2>ABOUT MSGX</h2><p>ข้อมูลเกี่ยวกับกิลด์</p></div><div class="placeholder">เนื้อหาประวัติและข้อมูลกิลด์จะเพิ่มเติมเมื่อได้รับข้อมูลยืนยันจากหัวหน้ากิลด์</div></div></section>
 
 
 
 
-<section class="content" id="community"><div class="wrap"><div class="section-head"><div class="eyebrow">MSGX Members</div><h2>COMMUNITY DIRECTORY</h2><p>รายชื่อสมาชิกที่ได้รับยศ TRAINEE ในปัจจุบัน</p></div><div id="communityGuest" class="discord-card directory-guest"><div class="discord-icon">◉</div><h3>Welcome to MSGX Community</h3><p>เข้าสู่ระบบด้วย Discord เพื่อดูรายชื่อสมาชิกและตำแหน่งภายในกิลด์</p><a class="btn" href="https://msgx-community.0648235014zaza.workers.dev/login">LOGIN WITH DISCORD</a></div><div id="communityDirectory" hidden><div id="communityStatus" class="directory-status">กำลังโหลดรายชื่อสมาชิก…</div><div id="memberGrid" class="member-grid"></div><div class="join-community"><a class="btn outline" href="https://discord.com/channels/763573609100738561" target="_blank" rel="noopener">JOIN DISCORD COMMUNITY ↗</a></div></div></div></section>
+
 </main>
 <footer><div class="wrap foot"><span>© 2026 MSGX COMMUNITY</span><div class="policies"><a href="./privacy/">Privacy Policy</a><a href="./terms/">Terms of Service</a><a href="./guidelines/">Community Guidelines</a><a href="./cookies/">Cookie Policy</a></div></div></footer>
 <script>
@@ -51,37 +51,6 @@ async function loadDiscordAccount(){
 }
 loadDiscordAccount();
 
-const COMMUNITY_API='https://msgx-sonora-api.0648235014zaza.workers.dev/community/members';
-async function loadCommunityDirectory(){
- const guest=document.getElementById('communityGuest'),directory=document.getElementById('communityDirectory');
- const status=document.getElementById('communityStatus'),grid=document.getElementById('memberGrid');
- const token=localStorage.getItem(AUTH_TOKEN_KEY);
- guest.hidden=false;directory.hidden=true;grid.replaceChildren();
- if(!token){status.textContent='';return;}
- try{
-  const auth=await fetch(AUTH_API+'/api/me',{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
-  if(!auth.ok){localStorage.removeItem(AUTH_TOKEN_KEY);return;}
-  const authData=await auth.json();
-  if(!authData.authenticated){localStorage.removeItem(AUTH_TOKEN_KEY);return;}
-  guest.hidden=true;directory.hidden=false;status.textContent='กำลังโหลดรายชื่อสมาชิก…';
-  const response=await fetch(COMMUNITY_API,{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
-  if(response.status===401){directory.hidden=true;guest.hidden=false;localStorage.removeItem(AUTH_TOKEN_KEY);return;}
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const data=await response.json(),profiles=Array.isArray(data.profiles)?data.profiles:[];
-  grid.replaceChildren();
-  if(!profiles.length){status.textContent='ยังไม่มีข้อมูลสมาชิก TRAINEE ที่ซิงก์เข้ามา';return;}
-  for(const profile of profiles){
-   const card=document.createElement('article');card.className='member-card';
-   const avatar=document.createElement('img');avatar.src=profile.avatarUrl;avatar.alt='';avatar.loading='lazy';avatar.referrerPolicy='no-referrer';
-   const meta=document.createElement('div');meta.className='member-meta';
-   const name=document.createElement('strong');name.textContent=profile.discordName;
-   const position=document.createElement('span');position.textContent=profile.position;
-   meta.append(name,position);card.append(avatar,meta);grid.append(card);
-  }
-  status.textContent='สมาชิก TRAINEE ทั้งหมด '+profiles.length+' คน';
- }catch(error){status.textContent='ไม่สามารถโหลดรายชื่อสมาชิกได้ในขณะนี้ กรุณาลองใหม่ภายหลัง';console.warn('MSGX community directory unavailable',error);}
-}
-loadCommunityDirectory();
 
 
 
