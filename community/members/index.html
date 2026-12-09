@@ -65,9 +65,22 @@ async function loadCommunityDirectory(){
   const token=session.token;
   guest.hidden=true;directory.hidden=false;status.textContent='กำลังโหลดรายชื่อสมาชิก…';
   const response=await fetch(COMMUNITY_API,{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
-  if(response.status===401){status.textContent='ล็อกอิน Discord สำเร็จแล้ว แต่ระบบรายชื่อสมาชิกยังไม่อนุญาตให้เข้าถึง (401) กรุณาติดต่อผู้ดูแลระบบ';return;}
+  const responseData=await response.json().catch(()=>({}));
+  if(response.status===401){
+   const diagnostic=responseData.diagnostic||{};
+   const detail=diagnostic.reason==='auth_upstream_rejected'
+    ? 'Auth Worker ตอบกลับ HTTP '+diagnostic.upstreamStatus+(diagnostic.upstreamBody?' — '+diagnostic.upstreamBody:'')
+    : diagnostic.reason==='unexpected_auth_response'
+     ? 'Auth Worker ส่งข้อมูลกลับไม่ตรงรูปแบบ (HTTP '+diagnostic.upstreamStatus+')'
+     : diagnostic.reason==='auth_fetch_failed'
+      ? 'เชื่อมต่อ Auth Worker ไม่สำเร็จ — '+(diagnostic.message||'ไม่ทราบสาเหตุ')
+      : 'ไม่พบ Bearer Token ในคำขอ';
+   status.textContent='ตรวจสอบสิทธิ์ไม่ผ่าน (401): '+detail;
+   console.warn('MSGX community auth diagnostic',diagnostic);
+   return;
+  }
   if(!response.ok)throw new Error('HTTP '+response.status);
-  const data=await response.json(),profiles=Array.isArray(data.profiles)?data.profiles:[];
+  const data=responseData,profiles=Array.isArray(data.profiles)?data.profiles:[];
   grid.replaceChildren();
   if(!profiles.length){status.textContent='ยังไม่มีข้อมูลสมาชิก TRAINEE ที่ซิงก์เข้ามา';return;}
   for(const profile of profiles){
