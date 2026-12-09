@@ -3,7 +3,7 @@
 This Worker is separate from the existing MSGX SONORA Worker. Never merge it into the music Activity Worker.
 
 ## Free hosting layout
-- Frontend: GitHub Pages at https://msgx-sonora.github.io/community/
+- Frontend: GitHub Pages at https://msgx-community.github.io/
 - Auth API: a free Cloudflare Worker URL ending in workers.dev
 - No custom domain is required.
 
@@ -19,8 +19,8 @@ This Worker is separate from the existing MSGX SONORA Worker. Never merge it int
    - `SESSION_SECRET` (random secret, 32+ bytes)
 5. In Discord Developer Portal → OAuth2, add the exact same `REDIRECT_URI`. The app needs only the `identify` scope.
 6. Replace `YOUR-SUBDOMAIN` in:
-   - `community/index.html` (AUTH_API and login link)
-   - `community/account/index.html` (API)
+   - `index.html` (AUTH_API and login link)
+   - `account/index.html` (API)
    with the exact Cloudflare workers.dev subdomain.
 7. Commit the frontend changes and wait for GitHub Pages deployment to succeed.
 
