@@ -15,7 +15,7 @@ header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blu
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home"><span class="mark"><span>M</span></span><span>MSGX</span></a><nav id="nav"><a href="#home">HOME</a><a href="#about">ABOUT MSGX</a><a href="#community">COMMUNITY</a><a href="#board">BOARD</a><a href="#achievements">ACHIEVEMENTS</a><a href="#sonora">SONORA</a></nav><div class="nav-right"><div class="auth-area"><a class="login-btn" id="loginBtn" href="https://auth.msgx.community/login">◉ LOGIN WITH DISCORD</a><button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false"><img id="navAvatar" alt="Discord profile"><span id="navUsername">Discord User</span>⌄</button><div class="account-menu" id="accountMenu"><div class="account-summary"><img id="menuAvatar" alt=""><div><strong id="menuUsername"></strong><small>Discord Account</small></div></div><a href="./account/">VIEW PROFILE</a><button id="logoutBtn" type="button">LOG OUT ↗</button></div></div><button class="menu" id="menu" aria-expanded="false">MENU</button></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home"><span class="mark"><span>M</span></span><span>MSGX</span></a><nav id="nav"><a href="#home">HOME</a><a href="#about">ABOUT MSGX</a><a href="#community">COMMUNITY</a><a href="#board">BOARD</a><a href="#achievements">ACHIEVEMENTS</a><a href="#sonora">SONORA</a></nav><div class="nav-right"><div class="auth-area"><a class="login-btn" id="loginBtn" href="https://msgx-community-auth.YOUR-SUBDOMAIN.workers.dev/login">◉ LOGIN WITH DISCORD</a><button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false"><img id="navAvatar" alt="Discord profile"><span id="navUsername">Discord User</span>⌄</button><div class="account-menu" id="accountMenu"><div class="account-summary"><img id="menuAvatar" alt=""><div><strong id="menuUsername"></strong><small>Discord Account</small></div></div><a href="./account/">VIEW PROFILE</a><button id="logoutBtn" type="button">LOG OUT ↗</button></div></div><button class="menu" id="menu" aria-expanded="false">MENU</button></div></div></header>
 <main id="home">
 <div class="wrap hero"><div><div class="emblem"><span>M</span></div><div class="eyebrow">Official Guild Website</div><h1>MSGX</h1><p>COMMUNITY · UNITY · DEDICATION</p><div class="hero-actions"><a class="btn" href="#community">JOIN OUR COMMUNITY</a><a class="btn outline" href="#about">DISCOVER MSGX</a></div></div></div>
 <section class="content" id="about"><div class="wrap"><div class="section-head"><div class="eyebrow">Who We Are</div><h2>ABOUT MSGX</h2><p>ข้อมูลเกี่ยวกับกิลด์</p></div><div class="placeholder">เนื้อหาประวัติและข้อมูลกิลด์จะเพิ่มเติมเมื่อได้รับข้อมูลยืนยันจากหัวหน้ากิลด์</div></div></section>
@@ -33,17 +33,19 @@ header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blu
 </main>
 <footer><div class="wrap foot"><span>© 2026 MSGX COMMUNITY</span><div class="policies"><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Service</a><a href="#community">Community Guidelines</a><a href="#community">Cookie Policy</a></div></div></footer>
 <script>
-const AUTH_API='https://auth.msgx.community';
+const AUTH_API='https://msgx-community-auth.YOUR-SUBDOMAIN.workers.dev';
+const AUTH_TOKEN_KEY='msgx_discord_session';
+const returnedToken=new URLSearchParams(location.hash.slice(1)).get('msgx_session');if(returnedToken){localStorage.setItem(AUTH_TOKEN_KEY,returnedToken);history.replaceState(null,'',location.pathname+location.search);}
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 const loginBtn=document.getElementById('loginBtn'),accountTrigger=document.getElementById('accountTrigger'),accountMenu=document.getElementById('accountMenu');
 accountTrigger.addEventListener('click',()=>{const open=accountMenu.classList.toggle('open');accountTrigger.setAttribute('aria-expanded',String(open));});
 document.addEventListener('click',e=>{if(!e.target.closest('.auth-area')){accountMenu.classList.remove('open');accountTrigger.setAttribute('aria-expanded','false');}});
-document.getElementById('logoutBtn').addEventListener('click',()=>{location.href=AUTH_API+'/logout?return='+encodeURIComponent(location.href.split('#')[0]);});
+document.getElementById('logoutBtn').addEventListener('click',()=>{localStorage.removeItem(AUTH_TOKEN_KEY);location.reload();});
 async function loadDiscordAccount(){
  try{
-  const res=await fetch(AUTH_API+'/api/me',{credentials:'include',headers:{'Accept':'application/json'}});
+  const token=localStorage.getItem(AUTH_TOKEN_KEY);if(!token)return;const res=await fetch(AUTH_API+'/api/me',{headers:{'Accept':'application/json','Authorization':'Bearer '+token}});
   if(!res.ok) return;
   const data=await res.json();if(!data.authenticated||!data.user)return;
   const u=data.user,avatar=u.avatar_url||'https://cdn.discordapp.com/embed/avatars/0.png',name=u.global_name||u.username||'Discord User';
