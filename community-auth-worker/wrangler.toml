@@ -1,0 +1,9 @@
+name = "msgx-community-auth"
+main = "src/index.js"
+compatibility_date = "2026-12-09"
+workers_dev = true
+
+[vars]
+APP_ORIGIN = "https://msgx.community"
+REDIRECT_URI = "https://auth.msgx.community/auth/callback"
+COOKIE_DOMAIN = ".msgx.community"
