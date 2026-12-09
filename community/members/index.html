@@ -65,7 +65,7 @@ async function loadCommunityDirectory(){
   const token=session.token;
   guest.hidden=true;directory.hidden=false;status.textContent='กำลังโหลดรายชื่อสมาชิก…';
   const response=await fetch(COMMUNITY_API,{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
-  if(response.status===401){directory.hidden=true;guest.hidden=false;localStorage.removeItem(AUTH_TOKEN_KEY);return;}
+  if(response.status===401){status.textContent='ล็อกอิน Discord สำเร็จแล้ว แต่ระบบรายชื่อสมาชิกยังไม่อนุญาตให้เข้าถึง (401) กรุณาติดต่อผู้ดูแลระบบ';return;}
   if(!response.ok)throw new Error('HTTP '+response.status);
   const data=await response.json(),profiles=Array.isArray(data.profiles)?data.profiles:[];
   grid.replaceChildren();
