@@ -30,12 +30,31 @@ h1{font-size:clamp(34px,6vw,58px);letter-spacing:.24em;margin:0 0 14px}
 .btn.outline{border-color:#9a8058}
 .discord-card{background:#0d0d0c}
 @media(max-width:760px){.hero{min-height:550px;padding:58px 0 66px}.emblem{width:min(340px,86vw);margin-bottom:24px}.brand{gap:7px}.mark{width:42px;height:28px}}
+
+/* MSGX wordmark refinement — no emblem imagery */
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand>span:last-child{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:600;letter-spacing:.24em;color:#e8ddc9;line-height:1}
+.mark{position:relative!important;display:inline-block!important;flex:0 0 28px;width:28px!important;height:28px!important;border:1px solid rgba(201,173,123,.72)!important;border-radius:6px!important;transform:rotate(45deg)!important;background:none!important;box-shadow:inset 0 0 0 3px rgba(201,173,123,.06);filter:none!important}
+.mark:before,.mark:after{content:"";position:absolute;left:5px;right:5px;top:12px;height:1.5px;background:linear-gradient(90deg,transparent,#d6b77e,transparent);transform:rotate(45deg)}
+.mark:after{transform:rotate(-45deg)}
+.mark span{display:none!important}
+.hero{min-height:520px!important;padding:88px 0 84px!important}
+.hero>div{width:100%}
+.hero .eyebrow{margin:0 0 18px!important;letter-spacing:.28em}
+.hero h1{font-size:clamp(48px,9vw,82px)!important;letter-spacing:.26em!important;margin:0 0 18px!important}
+.hero p{letter-spacing:.22em!important;font-size:12px!important}
+@media(max-width:760px){
+ .brand{gap:10px}
+ .brand>span:last-child{font-size:18px}
+ .mark{flex-basis:26px;width:26px!important;height:26px!important}
+ .hero{min-height:470px!important;padding:74px 0 70px!important}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home"><span class="mark" aria-label="MSGX emblem"></span><span>MSGX</span></a><nav id="nav"><a href="#home">HOME</a><a href="/community/members/">COMMUNITY</a><a href="./board/">BOARD</a><a href="./services/">SERVICES</a><a href="./contact/">CONTACT</a><a href="./achievements.html">ACHIEVEMENTS</a><a href="#sonora">SONORA</a></nav><div class="nav-right"><div class="auth-area"><a class="login-btn" id="loginBtn" href="https://msgx-community.0648235014zaza.workers.dev/login">◉ LOGIN WITH DISCORD</a><button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false"><img id="navAvatar" alt="Discord profile"><span id="navUsername">Discord User</span>⌄</button><div class="account-menu" id="accountMenu"><div class="account-summary"><img id="menuAvatar" alt=""><div><strong id="menuUsername"></strong><small>Discord Account</small></div></div><a href="./account/">VIEW PROFILE</a><button id="logoutBtn" type="button">LOG OUT ↗</button></div></div><button class="menu" id="menu" aria-expanded="false">MENU</button></div></div></header>
 <main id="home">
-<div class="wrap hero"><div><div class="emblem" role="img" aria-label="MSGX official gold emblem"></div><div class="eyebrow">Official Guild Website</div><h1>MSGX</h1><p>COMMUNITY · UNITY · DEDICATION</p><div class="hero-actions"><a class="btn" href="https://discord.gg/7d3FGRpRw" target="_blank" rel="noopener">JOIN DISCORD ↗</a><a class="btn outline" href="#about">DISCOVER MSGX</a></div></div></div>
+<div class="wrap hero"><div><div class="eyebrow">Official Guild Website</div><h1>MSGX</h1><p>COMMUNITY · UNITY · DEDICATION</p><div class="hero-actions"><a class="btn" href="https://discord.gg/7d3FGRpRw" target="_blank" rel="noopener">JOIN DISCORD ↗</a><a class="btn outline" href="#about">DISCOVER MSGX</a></div></div></div>
 <section class="content" id="about"><div class="wrap"><div class="section-head"><div class="eyebrow">Who We Are</div><h2>ABOUT MSGX</h2><p>ข้อมูลเกี่ยวกับกิลด์</p></div><div class="placeholder">เนื้อหาประวัติและข้อมูลกิลด์จะเพิ่มเติมเมื่อได้รับข้อมูลยืนยันจากหัวหน้ากิลด์</div></div></section>
 
 
