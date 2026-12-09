@@ -67,7 +67,7 @@ async function loadLeadershipProfiles(){
   for(const profile of data.profiles){
    const card=document.querySelector('.person[data-member-id="'+profile.id+'"]');
    const avatar=card&&card.querySelector('.person-avatar');
-   if(avatar&&typeof profile.avatarUrl==='string'&&profile.avatarUrl.startsWith('https://cdn.discordapp.com/'))avatar.src=profile.avatarUrl;
+   if(avatar&&typeof profile.avatarUrl==='string'&&profile.avatarUrl.startsWith('https://cdn.discordapp.com/')){const sharpAvatar=profile.avatarUrl.replace(/([?&]size=)\d+/,'$11024');avatar.src=sharpAvatar;}
   }
  }catch(e){console.info('MSGX leadership profiles are temporarily unavailable.');}
 }
