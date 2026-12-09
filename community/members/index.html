@@ -82,6 +82,6 @@ async function loadCommunityDirectory(){
  }catch(error){status.textContent='ไม่สามารถโหลดรายชื่อสมาชิกได้ในขณะนี้ กรุณาลองใหม่ภายหลัง';console.warn('MSGX community directory unavailable',error);}
 }
 loadCommunityDirectory();
-if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js?v=3').catch(()=>{}));}
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js?v=4').catch(()=>{}));}
 </script>
 </body></html>
