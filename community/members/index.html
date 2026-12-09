@@ -68,7 +68,11 @@ async function loadCommunityDirectory(){
   const responseData=await response.json().catch(()=>({}));
   if(response.status===401){
    const diagnostic=responseData.diagnostic||{};
-   const detail=diagnostic.reason==='auth_upstream_rejected'
+   const detail=diagnostic.reason==='missing_bearer'
+     ? 'API ไม่ได้รับ Authorization: Bearer จากเบราว์เซอร์'
+     : diagnostic.reason==='auth_service_binding_missing'
+      ? 'Cloudflare ยังไม่พบ Service Binding MSGX_AUTH'
+      : diagnostic.reason==='auth_upstream_rejected'
     ? 'Auth Worker ตอบกลับ HTTP '+diagnostic.upstreamStatus+(diagnostic.upstreamBody?' — '+diagnostic.upstreamBody:'')
     : diagnostic.reason==='unexpected_auth_response'
      ? 'Auth Worker ส่งข้อมูลกลับไม่ตรงรูปแบบ (HTTP '+diagnostic.upstreamStatus+')'
@@ -95,6 +99,6 @@ async function loadCommunityDirectory(){
  }catch(error){status.textContent='ไม่สามารถโหลดรายชื่อสมาชิกได้ในขณะนี้ กรุณาลองใหม่ภายหลัง';console.warn('MSGX community directory unavailable',error);}
 }
 loadCommunityDirectory();
-if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js?v=5').catch(()=>{}));}
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js?v=6').catch(()=>{}));}
 </script>
 </body></html>
