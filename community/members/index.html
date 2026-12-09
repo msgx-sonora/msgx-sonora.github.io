@@ -32,11 +32,22 @@ const loginBtn=document.getElementById('loginBtn'),accountTrigger=document.getEl
 accountTrigger.addEventListener('click',()=>{const open=accountMenu.classList.toggle('open');accountTrigger.setAttribute('aria-expanded',String(open));});
 document.addEventListener('click',e=>{if(!e.target.closest('.auth-area')){accountMenu.classList.remove('open');accountTrigger.setAttribute('aria-expanded','false');}});
 document.getElementById('logoutBtn').addEventListener('click',()=>{localStorage.removeItem(AUTH_TOKEN_KEY);location.reload();});
+let discordSessionPromise;
+async function getDiscordSession(){
+ if(!discordSessionPromise){
+  discordSessionPromise=(async()=>{
+   const token=localStorage.getItem(AUTH_TOKEN_KEY);if(!token)return null;
+   const res=await fetch(AUTH_API+'/api/me',{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
+   if(!res.ok)return null;
+   const data=await res.json();return data.authenticated&&data.user?{token,user:data.user}:null;
+  })().catch(error=>{discordSessionPromise=null;throw error;});
+ }
+ return discordSessionPromise;
+}
 async function loadDiscordAccount(){
  try{
-  const token=localStorage.getItem(AUTH_TOKEN_KEY);if(!token)return;
-  const res=await fetch(AUTH_API+'/api/me',{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
-  if(!res.ok)return;const data=await res.json();if(!data.authenticated||!data.user)return;
+  const session=await getDiscordSession();if(!session)return;
+  const u=session.user;
   const u=data.user,avatar=u.avatar_url||'https://cdn.discordapp.com/embed/avatars/0.png',name=u.global_name||u.username||'Discord User';
   document.getElementById('navAvatar').src=avatar;document.getElementById('menuAvatar').src=avatar;
   document.getElementById('navUsername').textContent=name;document.getElementById('menuUsername').textContent=name;
@@ -48,13 +59,11 @@ const COMMUNITY_API='https://msgx-sonora-api.0648235014zaza.workers.dev/communit
 async function loadCommunityDirectory(){
  const guest=document.getElementById('communityGuest'),directory=document.getElementById('communityDirectory');
  const status=document.getElementById('communityStatus'),grid=document.getElementById('memberGrid');
- const token=localStorage.getItem(AUTH_TOKEN_KEY);
  guest.hidden=false;directory.hidden=true;grid.replaceChildren();
- if(!token){status.textContent='';return;}
  try{
-  const auth=await fetch(AUTH_API+'/api/me',{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
-  if(!auth.ok){localStorage.removeItem(AUTH_TOKEN_KEY);return;}
-  const authData=await auth.json();if(!authData.authenticated){localStorage.removeItem(AUTH_TOKEN_KEY);return;}
+  const session=await getDiscordSession();
+  if(!session){status.textContent='ไม่พบ Discord Session กรุณาเข้าสู่ระบบใหม่';return;}
+  const token=session.token;
   guest.hidden=true;directory.hidden=false;status.textContent='กำลังโหลดรายชื่อสมาชิก…';
   const response=await fetch(COMMUNITY_API,{headers:{'Accept':'application/json','Authorization':'Bearer '+token},cache:'no-store'});
   if(response.status===401){directory.hidden=true;guest.hidden=false;localStorage.removeItem(AUTH_TOKEN_KEY);return;}
