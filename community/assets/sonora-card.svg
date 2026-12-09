@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg"><stop stop-color="#493a24"/><stop offset="1" stop-color="#090909"/></radialGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0c8"/><stop offset=".5" stop-color="#c9ad7b"/><stop offset="1" stop-color="#80613a"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="400" height="400" rx="24" fill="url(#bg)"/>
+<circle cx="282" cy="112" r="58" fill="#e9d3a0" opacity=".18" filter="url(#glow)"/><circle cx="282" cy="112" r="49" fill="url(#gold)"/><circle cx="305" cy="93" r="48" fill="#17130e"/>
+<path d="M0 284 Q90 238 170 270 T400 260 V400 H0Z" fill="#090909" opacity=".85"/>
+<path d="M85 286 V225 M315 286 V225 M65 225 H335 M75 207 H325 M95 190 H305 M115 190 V174 H285 V190" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+<path d="M70 205 Q200 174 330 205" fill="none" stroke="url(#gold)" stroke-width="8"/>
+<text x="200" y="326" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="35" letter-spacing="3">MSGX</text>
+<text x="200" y="365" text-anchor="middle" fill="#f1e4c9" font-family="Georgia,serif" font-size="27" letter-spacing="5">SONORA</text>
+</svg>
