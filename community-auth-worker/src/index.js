@@ -14,11 +14,11 @@ async function verify(token,env){try{const [body,sig]=token.split(".");if(!body|
 function getCookie(req,name){const raw=req.headers.get("Cookie")||"";for(const part of raw.split(";")){const [k,...v]=part.trim().split("=");if(k===name)return v.join("=");}return "";}
 function cookieDomain(env){return env.COOKIE_DOMAIN||".msgx.community";}
 function baseCookie(env){return `Path=/; Domain=${cookieDomain(env)}; Secure; HttpOnly; SameSite=Lax`;}
-function cors(env,origin){const allowed=env.APP_ORIGIN;if(origin!==allowed)return {};return {"access-control-allow-origin":allowed,"access-control-allow-credentials":"true","vary":"Origin"};}
+function cors(env,origin){const allowed=env.APP_ORIGIN;if(origin!==allowed)return {};return {"access-control-allow-origin":allowed,"vary":"Origin"};}
 export default {
  async fetch(req,env){
   const url=new URL(req.url),origin=req.headers.get("Origin")||"";
-  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...cors(env,origin),"access-control-allow-methods":"GET, OPTIONS","access-control-allow-headers":"Content-Type"}});
+  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...cors(env,origin),"access-control-allow-methods":"GET, OPTIONS","access-control-allow-headers":"Authorization, Content-Type"}});
   if(!env.DISCORD_CLIENT_ID||!env.DISCORD_CLIENT_SECRET||!env.SESSION_SECRET||!env.APP_ORIGIN)return json({error:"Auth service is not configured."},503);
   if(url.pathname==="/health")return json({service:"MSGX Community Auth",configured:true});
   if(url.pathname==="/login"){
