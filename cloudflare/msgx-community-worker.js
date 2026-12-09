@@ -1,4 +1,4 @@
-const ORIGIN = "https://msgx-sonora.github.io";
+const ORIGIN = "https://msgx-community.github.io";
 const REDIRECT_URI = "https://msgx-community.0648235014zaza.workers.dev/callback";
 const DISCORD_AUTHORIZE = "https://discord.com/oauth2/authorize";
 const DISCORD_TOKEN = "https://discord.com/api/oauth2/token";
@@ -27,7 +27,7 @@ function json(data, status = 200, extra = {}) {
 }
 
 function htmlError(message, status = 400) {
-  return new Response(`<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MSGX Login</title><body style="background:#090909;color:#ead9b7;font:16px sans-serif;padding:40px;text-align:center"><h2>MSGX Community</h2><p>${message}</p><a style="color:#c9ad7b" href="https://msgx-sonora.github.io/community/">กลับไปหน้า Community</a></body></html>`, {
+  return new Response(`<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MSGX Login</title><body style="background:#090909;color:#ead9b7;font:16px sans-serif;padding:40px;text-align:center"><h2>MSGX Community</h2><p>${message}</p><a style="color:#c9ad7b" href="https://msgx-community.github.io/community/">กลับไปหน้า Community</a></body></html>`, {
     status,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   });
@@ -171,7 +171,7 @@ export default {
       return new Response(null, {
         status: 302,
         headers: {
-          "Location": ORIGIN + "/community/#msgx_session=" + encodeURIComponent(session),
+          "Location": ORIGIN + "/#msgx_session=" + encodeURIComponent(session),
           "Set-Cookie": "msgx_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
           "Cache-Control": "no-store"
         }
