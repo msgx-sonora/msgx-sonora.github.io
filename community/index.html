@@ -71,6 +71,6 @@ async function loadLeadershipProfiles(){
 loadLeadershipProfiles();
 setInterval(loadLeadershipProfiles,5*60*1000);
 
-if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=3').catch(()=>{}));}
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=4').catch(()=>{}));}
 </script>
 </body></html>
