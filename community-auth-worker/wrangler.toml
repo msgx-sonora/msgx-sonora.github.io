@@ -4,6 +4,5 @@ compatibility_date = "2026-12-09"
 workers_dev = true
 
 [vars]
-APP_ORIGIN = "https://msgx.community"
-REDIRECT_URI = "https://auth.msgx.community/auth/callback"
-COOKIE_DOMAIN = ".msgx.community"
+APP_ORIGIN = "https://msgx-sonora.github.io"
+REDIRECT_URI = "https://msgx-community-auth.YOUR-SUBDOMAIN.workers.dev/auth/callback"
