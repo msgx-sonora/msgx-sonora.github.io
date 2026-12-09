@@ -26,7 +26,7 @@ export default {
    redirect.searchParams.set("client_id",env.DISCORD_CLIENT_ID);redirect.searchParams.set("response_type","code");
    redirect.searchParams.set("redirect_uri",env.REDIRECT_URI||"https://auth.msgx.community/auth/callback");
    redirect.searchParams.set("scope","identify");redirect.searchParams.set("state",state);
-   return Response.redirect(redirect.toString(),302,{headers:{"set-cookie":cookie("msgx_oauth_state",state,"Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600")}});
+   const h=new Headers({"location":redirect.toString()});h.append("set-cookie",cookie("msgx_oauth_state",state,"Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600"));return new Response(null,{status:302,headers:h});
   }
   if(url.pathname==="/auth/callback"){
    const code=url.searchParams.get("code"),state=url.searchParams.get("state"),saved=getCookie(req,"msgx_oauth_state");
@@ -37,7 +37,7 @@ export default {
    if(!userRes.ok)return new Response("Could not retrieve your Discord profile.",{status:502});
    const u=await userRes.json(),profile={id:u.id,username:u.username,global_name:u.global_name||u.username,avatar:u.avatar||null,exp:Math.floor(Date.now()/1000)+60*60*24*7};
    const session=await sign(profile,env),dest=new URL(env.APP_ORIGIN);dest.pathname="/community/";dest.searchParams.set("login","success");
-   return new Response(null,{status:302,headers:{"location":dest.toString(),"set-cookie":[cookie("msgx_session",session,baseCookie(env)+"; Max-Age=604800"),cookie("msgx_oauth_state","", "Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0")]}});
+   const h=new Headers({"location":dest.toString()});h.append("set-cookie",cookie("msgx_session",session,baseCookie(env)+"; Max-Age=604800"));h.append("set-cookie",cookie("msgx_oauth_state","", "Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0"));return new Response(null,{status:302,headers:h});
   }
   if(url.pathname==="/api/me"){
    const token=getCookie(req,"msgx_session"),p=await verify(token,env);
