@@ -1,4 +1,4 @@
-const CACHE='msgx-community-v5';
+const CACHE='msgx-community-v6';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
