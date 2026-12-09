@@ -119,7 +119,7 @@ export default {
         state
       }).toString();
 
-      return Response.redirect(authorize.toString(), 302) && new Response(null, {
+      return new Response(null, {
         status: 302,
         headers: {
           "Location": authorize.toString(),
