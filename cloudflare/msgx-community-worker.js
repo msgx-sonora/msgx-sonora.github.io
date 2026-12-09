@@ -27,7 +27,7 @@ function json(data, status = 200, extra = {}) {
 }
 
 function htmlError(message, status = 400) {
-  return new Response(`<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MSGX Login</title><body style="background:#090909;color:#ead9b7;font:16px sans-serif;padding:40px;text-align:center"><h2>MSGX Community</h2><p>${message}</p><a style="color:#c9ad7b" href="https://msgx-community.github.io/community/">กลับไปหน้า Community</a></body></html>`, {
+  return new Response(`<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MSGX Login</title><body style="background:#090909;color:#ead9b7;font:16px sans-serif;padding:40px;text-align:center"><h2>MSGX Community</h2><p>${message}</p><a style="color:#c9ad7b" href="https://msgx-community.github.io/">กลับไปหน้า Community</a></body></html>`, {
     status,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   });
