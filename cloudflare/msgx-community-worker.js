@@ -4,6 +4,7 @@ const DISCORD_AUTHORIZE = "https://discord.com/oauth2/authorize";
 const DISCORD_TOKEN = "https://discord.com/api/oauth2/token";
 const DISCORD_ME = "https://discord.com/api/users/@me";
 const SESSION_TTL = 7 * 24 * 60 * 60;
+const getDiscordClientId = env => env.DISCORD_CLIENT_ID || env.DISCORD_CLIENT;
 
 function corsHeaders() {
   return {
@@ -102,7 +103,8 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders() });
     }
 
-    if (!env.DISCORD_CLIENT_ID || !env.DISCORD_CLIENT_SECRET || !env.SESSION_SECRET) {
+    const discordClientId = getDiscordClientId(env);
+    if (!discordClientId || !env.DISCORD_CLIENT_SECRET || !env.SESSION_SECRET) {
       return url.pathname.startsWith("/api/")
         ? json({ authenticated: false, error: "server_not_configured" }, 503)
         : htmlError("ระบบยังตั้งค่าไม่ครบ กรุณาตรวจสอบ Worker Secrets", 503);
@@ -112,7 +114,7 @@ export default {
       const state = crypto.randomUUID();
       const authorize = new URL(DISCORD_AUTHORIZE);
       authorize.search = new URLSearchParams({
-        client_id: env.DISCORD_CLIENT_ID,
+        client_id: discordClientId,
         redirect_uri: REDIRECT_URI,
         response_type: "code",
         scope: "identify",
@@ -144,7 +146,7 @@ export default {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
-          client_id: env.DISCORD_CLIENT_ID,
+          client_id: discordClientId,
           client_secret: env.DISCORD_CLIENT_SECRET,
           grant_type: "authorization_code",
           code,
